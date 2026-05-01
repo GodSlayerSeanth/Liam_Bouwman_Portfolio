@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Liam Bouwman — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f3ee;
+      --surface: #eceae4;
+      --border: #d6d3cb;
+      --accent: #2a4480;
+      --accent2: #7a5c3a;
+      --text: #1a1c22;
+      --muted: #6b6b72;
+      --hover-bg: #e5e2da;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Lora', Georgia, serif;
+      font-size: 15px;
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+
+
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 3rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(245, 243, 238, 0.92);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Dropdown */
+    .dropdown { position: relative; }
+
+    .dropdown-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    .dropdown-toggle:hover { color: var(--accent); }
+
+    .dropdown-toggle svg {
+      transition: transform 0.25s;
+    }
+
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 4px);
+      right: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      min-width: 220px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-4px);
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 200;
+    }
+
+    .dropdown.open .dropdown-menu {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateY(0);
+    }
+
+    .dropdown.open .dropdown-toggle svg {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 0.75rem 1.25rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .dropdown-menu a:last-child { border-bottom: none; }
+    .dropdown-menu a:hover {
+      background: var(--hover-bg);
+      color: var(--accent);
+    }
+
+    .dropdown-menu .tag {
+      font-size: 10px;
+      color: var(--accent2);
+      margin-left: 0.5rem;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 3rem 5rem 3rem;
+      border-right: 1px solid var(--border);
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 2rem;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+
+    .hero-name span {
+      color: var(--accent);
+      display: block;
+    }
+
+    .hero-summary {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+      max-width: 480px;
+      margin-bottom: 3rem;
+      font-family: 'Lora', serif;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* HERO RIGHT — profile + stat cards */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 5rem 3rem;
+      gap: 2rem;
+      position: relative;
+    }
+
+      .profile-frame {
+          width: 240px;
+          height: 280px;
+          border: 2px solid var(--accent);
+          position: relative;
+          stat-card flex-shrink: 0;
+      }
+
+    .profile-frame::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border: 1px solid var(--border);
+    }
+
+    .profile-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(20%);
+    }
+
+    .profile-placeholder {
+      width: 100%;
+      height: 100%;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .profile-placeholder svg { opacity: 0.4; }
+
+      .stat-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 1rem;
+          width: 100%;
+          max-width: 360px;
+          padding: 5rem;
+      }
+
+      .stat-card {
+          background: var(--surface);
+          border: 1px solid var(--border);
+          padding: 1.25rem;
+          height: 120px;
+      }
+
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .stat-value {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--accent);
+    }
+
+    .stat-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* SKILLS SECTION */
+    .section {
+      padding: 5rem 3rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-num {
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .skill-group {
+      background: var(--bg);
+      padding: 2rem;
+    }
+
+    .skill-group-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 1rem;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-tag {
+      font-size: 11px;
+      padding: 0.3rem 0.7rem;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      transition: all 0.2s;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .skill-tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* EXPERIENCE SECTION */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid var(--border);
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timeline-item:last-child { border-bottom: none; }
+
+    .timeline-date {
+      padding: 2rem;
+      border-right: 1px solid var(--border);
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      line-height: 1.6;
+    }
+
+    .timeline-date .org {
+      color: var(--accent2);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.3rem;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .timeline-content {
+      padding: 2rem;
+    }
+
+    .timeline-role {
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .timeline-desc {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      font-family: 'Lora', serif;
+    }
+
+    .timeline-desc li {
+      margin-left: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    /* APPLIED MATH SECTION */
+    .math-intro {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.9;
+      max-width: 680px;
+      margin-bottom: 3rem;
+      font-family: 'Lora', serif;
+    }
+
+    .math-intro strong {
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-bottom: 3rem;
+    }
+
+    .pillar {
+      background: var(--bg);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.2s;
+    }
+
+    .pillar:hover { background: var(--hover-bg); }
+
+    .pillar-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: 1rem;
+      letter-spacing: -0.04em;
+      transition: color 0.2s;
+    }
+
+    .pillar:hover .pillar-num { color: var(--accent); opacity: 0.3; }
+
+    .pillar-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .pillar-body {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-family: 'Lora', serif;
+    }
+
+    .pillar-tag {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 0.5rem;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .math-pullquote {
+      border-left: 2px solid var(--accent);
+      padding: 1.25rem 2rem;
+      margin: 0;
+      background: var(--surface);
+    }
+
+    .math-pullquote p {
+      font-family: 'Lora', serif;
+      font-weight: 500;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .math-pullquote cite {
+      display: block;
+      margin-top: 0.75rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      font-style: normal;
+      letter-spacing: 0.05em;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    footer a:hover { color: var(--accent); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow  { animation: fadeUp 0.5s ease both; animation-delay: 0.1s; opacity: 0; }
+    .hero-name     { animation: fadeUp 0.5s ease both; animation-delay: 0.2s; opacity: 0; }
+    .hero-summary  { animation: fadeUp 0.5s ease both; animation-delay: 0.3s; opacity: 0; }
+    .hero-cta      { animation: fadeUp 0.5s ease both; animation-delay: 0.4s; opacity: 0; }
+    .hero-right    { animation: fadeUp 0.5s ease both; animation-delay: 0.35s; opacity: 0; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 4rem 1.5rem 2rem; border-right: none; border-bottom: 1px solid var(--border); }
+      .hero-right { padding: 2rem 1.5rem; }
+      .section { padding: 3rem 1.5rem; }
+      .timeline-item { grid-template-columns: 1fr; }
+      .timeline-date { border-right: none; border-bottom: 1px solid var(--border); padding: 1rem 1.5rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html" aria-label="Home">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/>
+      <path d="M9 21V12h6v9"/>
+    </svg>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#why-math">Why Math</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li class="dropdown">
+      <button class="dropdown-toggle">
+        Projects
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+          <path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="dropdown-menu">
+        <a href="projects/wave-function-collapse.html"> Come back later <span class="tag">GDScript</span></a>
+        <a href="projects/database-app.html"> Come back later <span class="tag">C#</span></a>
+        <a href="projects/machine-learning.html"> Come back later <span class="tag">ML</span></a>
+        <a href="projects/godot-dev.html"> Come back later <span class="tag">Game Dev</span></a>
+      </div>
+    </li>
+    <li><a href="resume.pdf" target="_blank">↓ Resume</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Software Engineer & Applied Mathematician</p>
+
+    <h1 class="hero-name">
+      Liam<br>
+      <span>Bouwman</span>
+    </h1>
+    <p class="hero-summary">
+      Software engineering student at UW–Stout pursuing a double major: B.S. Computer Science and B.S. Applied Mathematics &amp; Computer Science (Software Development concentration).
+      Air National Guard Data Operations &amp; Cyber Defense specialist.
+      I've built algorithmic systems, database applications, and work with game development tools.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="resume.pdf" target="_blank" download>
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+          <path d="M6 1v7M3 5.5l3 3 3-3M1 10h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        Download Resume
+      </a>
+      <a class="btn btn-secondary" href="mailto:LiamBouwman00@gmail.com">Get in touch</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+      <div class="profile-frame">
+          <img src="assets/profile.jpg" alt="Liam Bouwman" class="profile-image">
+      </div>
+  </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-label">Graduation</div>
+        <div class="stat-value">2027</div>
+        <div class="stat-sub">UW–Stout</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Service</div>
+        <div class="stat-value">ANG</div>
+        <div class="stat-sub">Data Ops & Cyber</div>
+      </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Technical Skills</h2>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-label">Languages & Frameworks</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">C#</span>
+        <span class="skill-tag">C++</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">HTML/CSS</span>
+        <span class="skill-tag">PHP</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">GDScript</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Software & Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Godot Engine</span>
+        <span class="skill-tag">Power Apps</span>
+        <span class="skill-tag">Power Automate</span>
+        <span class="skill-tag">SharePoint</span>
+        <span class="skill-tag">Jira</span>
+        <span class="skill-tag">Microsoft 365</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Database & Systems</div>
+      <div class="skill-tags">
+        <span class="skill-tag">SQL Design</span>
+        <span class="skill-tag">C# / .NET</span>
+        <span class="skill-tag">System Admin</span>
+        <span class="skill-tag">Data Governance</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Methodologies</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Agile</span>
+        <span class="skill-tag">KNN</span>
+        <span class="skill-tag">Decision Trees</span>
+        <span class="skill-tag">Logistic Regression</span>
+        <span class="skill-tag">Algorithm Design</span>
+        <span class="skill-tag">SIEM / SOC</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY APPLIED MATH -->
+<section class="section" id="why-math">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Why Applied Mathematics<br>Matters in CS</h2>
+  </div>
+
+  <p class="math-intro">
+      Anyone can learn to promp an AI. Increasingly, people say that AI will replace software engineering.
+      But <strong>knowing that an algorithm exists is not the same as understanding why it works, when it fails, or what it actually costs.</strong>
+      Applied Mathematics is what closes that gap. Quantitative reasoning is what separates simply using a tool from understanding, evaluating, adapting, and building them.
+  </p>
+
+  <div class="pillars">
+    <div class="pillar">
+      <div class="pillar-num">01</div>
+      <div class="pillar-tag">Understanding, not just usage</div>
+      <div class="pillar-title">You can't debug what you don't understand</div>
+      <div class="pillar-body">
+        When a neural network fails to converge, or a KNN classifier performs poorly on high-dimensional data, the fix isn't intuition it's math. Gradient descent, the curse of dimensionality, overfitting. These are mathematical problems at their core.
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">02</div>
+      <div class="pillar-tag">Tradeoffs & complexity</div>
+      <div class="pillar-title">Every algorithm makes tradeoffs</div>
+      <div class="pillar-body">
+          Time complexity, space complexity, classification accuracy, bias variance tradeoff are real problems. The ability to build an algorithm is one thing understanding why to use one over another is a different battle.
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">03</div>
+      <div class="pillar-tag">The AI era</div>
+      <div class="pillar-title">AI amplifies those who understand it</div>
+      <div class="pillar-body">
+        Large Language models rest on linear algebra, probability theory, and optimization. Individuals who understand the mathematics behind AI systems can evaluate their outputs critically, integrate them responsibly, and extend them meaningfully.
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">04</div>
+      <div class="pillar-tag">Quantitative reasoning</div>
+      <div class="pillar-title">Software decisions are mathematical decisions</div>
+      <div class="pillar-body">
+          Choosing a data structure, designing a database schema, and evaluating a search algorithm. Every choice in these are at their core quantitative questions. Mathematics is the study of these exact questions; these bedrock questions of computer science
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Experience</h2>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-date">
+        <div class="org">U.S. Air National Guard</div>
+        08/2025 – Present
+      </div>
+      <div class="timeline-content">
+        <div class="timeline-role">Cyber Defense Specialist — St. Paul, MN</div>
+        <ul class="timeline-desc">
+          <li>Completed SOC Core Skills training (Black Hills Information Security)</li>
+          <li>Designed Jira-based ticketing workflow for security incident tracking</li>
+          <li>Developed & tuned SIEM detection rules to reduce false positives</li>
+          <li>Conducted log ingestion analysis and structured incident triage</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">
+        <div class="org">U.S. Air National Guard</div>
+        06/2023 – Present
+      </div>
+      <div class="timeline-content">
+        <div class="timeline-role">Data Operations Specialist (1D751P) — St. Paul, MN</div>
+        <ul class="timeline-desc">
+          <li>Administer SharePoint environments and manage IT records in compliance with AF regulations</li>
+          <li>Develop Power Apps & Power Automate solutions to automate workflows</li>
+          <li>Maintain and troubleshoot base equipment and communications systems</li>
+          <li>Manage records authorization, retention schedules, and lifecycle compliance</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">
+        <div class="org">UW–Stout</div>
+        Expected May 2027
+      </div>
+      <div class="timeline-content">
+        <div class="timeline-role">Double Major: B.S. Computer Science &amp; B.S. Applied Mathematics and Computer Science</div>
+        <ul class="timeline-desc">
+          <li>Concentration in Software Development</li>
+          <li>Applied ML coursework: KNN, Decision Trees, Logistic Regression / Neural Networks</li>
+          <li>Strong foundation in algorithm design, database systems, and mathematics</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Liam C. Bouwman · Menomonie, WI</span>
+  <span>
+    <a href="mailto:LiamBouwman00@gmail.com">LiamBouwman00@gmail.com</a>
+    &nbsp;·&nbsp;
+    <a href="tel:7632043151">(763) 204-3151</a>
+  </span>
+</footer>
+
+<script>
+  const dropdown = document.querySelector('.dropdown');
+  const toggle = dropdown.querySelector('.dropdown-toggle');
+  toggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    dropdown.classList.toggle('open');
+  });
+  document.addEventListener('click', () => dropdown.classList.remove('open'));
+  dropdown.querySelector('.dropdown-menu').addEventListener('click', (e) => e.stopPropagation());
+</script>
+</body>
+</html>
